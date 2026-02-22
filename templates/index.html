@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internship Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Student Internship Tracker</h2>
+
+    <form method="POST">
+        <input type="date" name="date" required>
+        <input type="text" name="company" placeholder="Company Name" required>
+        <input type="text" name="role" placeholder="Role" required>
+        <select name="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Rejected</option>
+        </select>
+        <button type="submit">Add</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.company }}</td>
+            <td>{{ app.role }}</td>
+            <td>{{ app.status }}</td>
+            <td>{{ app.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
